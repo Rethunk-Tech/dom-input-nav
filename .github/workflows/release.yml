@@ -12,24 +12,14 @@ concurrency:
 permissions: {}
 
 jobs:
-  # No contents: write in this job. It runs checkout, the build and attestation, and the
-  # token that can publish a release is deliberately not in scope while any of that happens.
-  build:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
+  gate:
     permissions:
       contents: read
-      id-token: write
-      attestations: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+    uses: ./.github/workflows/ci.yml
 
-  # Extra job: this package publishes to npm. Canon compares job step arrays whole, so
-  # provenance publish cannot sit on `build`.
+  # Extra job: this package publishes to npm with provenance, after the gate passes.
   publish:
-    needs: build
+    needs: gate
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -71,7 +61,7 @@ jobs:
           npm publish --provenance --access public
 
   release:
-    needs: build
+    needs: gate
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
