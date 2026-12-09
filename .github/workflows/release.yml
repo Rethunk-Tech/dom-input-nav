@@ -13,8 +13,10 @@ permissions: {}
 
 jobs:
   gate:
+    # A called workflow gets no more than this: ci.yml's job asks for actions: write (setup-go prunes its old cache).
     permissions:
       contents: read
+      actions: write
     uses: ./.github/workflows/ci.yml
 
   # Extra job: this package publishes to npm with provenance, after the gate passes.
