@@ -6,6 +6,8 @@ Notable changes to `dom-input-nav`. The format follows
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-15
+
 ### Fixed
 
 - The release workflow grants its gate the `actions: write` the CI job asks for; without it a tag's release run failed at startup.
