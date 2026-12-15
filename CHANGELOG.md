@@ -6,6 +6,8 @@ Notable changes to `dom-input-nav`. The format follows
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-15
+
 ### Fixed
 
 - The release workflow's concurrency group no longer equals the called CI workflow's, which cancelled the gate (and so the npm publish) before it ran; 0.3.1 was tagged but never published.
