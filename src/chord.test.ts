@@ -130,8 +130,8 @@ const chordArb = fc.record({
   altKey: fc.boolean(),
 })
 
-test('parseKeys does not throw and a hit always has a key', () => {
-  fc.assert(
+test('parseKeys does not throw and a hit always has a key', async () => {
+  await fc.assert(
     fc.property(fc.string(), (keys) => {
       const parsed = parseKeys(keys)
       expect(parsed === null || parsed.key.length > 0).toBe(true)
@@ -139,8 +139,8 @@ test('parseKeys does not throw and a hit always has a key', () => {
   )
 })
 
-test('formatChord then parseKeys recovers the chord', () => {
-  fc.assert(
+test('formatChord then parseKeys recovers the chord', async () => {
+  await fc.assert(
     fc.property(chordArb, (c) => {
       const keys = formatChord(c)
       expect(keys).not.toBeNull()
@@ -154,8 +154,8 @@ test('formatChord then parseKeys recovers the chord', () => {
   )
 })
 
-test('formatChord of a parsed format is idempotent', () => {
-  fc.assert(
+test('formatChord of a parsed format is idempotent', async () => {
+  await fc.assert(
     fc.property(chordArb, (c) => {
       const keys = formatChord(c)
       expect(keys).not.toBeNull()
@@ -166,8 +166,8 @@ test('formatChord of a parsed format is idempotent', () => {
   )
 })
 
-test('matchChord agrees with parseKeys on a formatted self-binding', () => {
-  fc.assert(
+test('matchChord agrees with parseKeys on a formatted self-binding', async () => {
+  await fc.assert(
     fc.property(chordArb, (c) => {
       const keys = formatChord(c)
       expect(keys).not.toBeNull()
@@ -176,9 +176,9 @@ test('matchChord agrees with parseKeys on a formatted self-binding', () => {
   )
 })
 
-test('matchChord hits only an own binding id whose stored chord parses', () => {
+test('matchChord hits only an own binding id whose stored chord parses', async () => {
   const idArb = fc.stringMatching(/^[A-Za-z][A-Za-z0-9]{0,7}$/)
-  fc.assert(
+  await fc.assert(
     fc.property(fc.dictionary(idArb, fc.string(), { maxKeys: 8 }), chordArb, (bindings, e) => {
       const id = matchChord(e, bindings)
       const hitIsValid =
