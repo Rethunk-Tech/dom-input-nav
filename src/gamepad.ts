@@ -3,7 +3,7 @@ import { Button as BUTTON } from './buttons.ts'
 type Direction = 'up' | 'down' | 'left' | 'right'
 type PadAction = Direction | 'confirm' | 'back' | 'prevTab' | 'nextTab' | 'start'
 
-interface Rect {
+type Rect = {
   top: number
   bottom: number
   left: number

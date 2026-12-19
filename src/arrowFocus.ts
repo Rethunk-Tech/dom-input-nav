@@ -1,7 +1,7 @@
 import { isTypingTarget } from './typing.ts'
 
 // The part of a keyboard event arrowFocus reads, so any framework's event (or a native one) fits.
-interface ArrowEvent {
+type ArrowEvent = {
   key: string
   defaultPrevented: boolean
   target: EventTarget | null
@@ -9,7 +9,7 @@ interface ArrowEvent {
   preventDefault(): void
 }
 
-interface Rect {
+type Rect = {
   top: number
   bottom: number
   left: number

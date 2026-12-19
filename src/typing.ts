@@ -1,4 +1,4 @@
-export interface TypingTarget {
+export type TypingTarget = {
   tagName?: string
   isContentEditable?: boolean
   type?: string

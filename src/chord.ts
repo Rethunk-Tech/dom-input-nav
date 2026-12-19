@@ -83,7 +83,7 @@ function chordKey(c: {
 }
 
 /** A key and its modifiers, as a KeyboardEvent carries them. Meta folds into Ctrl: `Cmd+K` and `Ctrl+K` are one chord. */
-export interface Chord {
+export type Chord = {
   key: string
   /** Physical key (`Digit1`, `Minus`, …). Shifted digits and symbols match this, not `key`. */
   code?: string
