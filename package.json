@@ -10,7 +10,7 @@
   },
   "type": "module",
   "sideEffects": false,
-  "packageManager": "bun@1.4.5",
+  "packageManager": "bun@1.5.0",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -36,7 +36,7 @@
     "@biomejs/biome": "^2.6.11",
     "@happy-dom/global-registrator": "^21.0.4",
     "@playwright/test": "^1.66.1",
-    "@types/bun": "^1.4.5",
+    "@types/bun": "^1.5.0",
     "fast-check": "^5.0.1",
     "typescript": "^7.1.2"
   },
