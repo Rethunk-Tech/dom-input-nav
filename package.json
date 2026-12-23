@@ -33,7 +33,7 @@
     "pack:check": "bun scripts/check-pack.ts"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.11",
+    "@biomejs/biome": "^2.6.12",
     "@happy-dom/global-registrator": "^21.0.4",
     "@playwright/test": "^1.66.1",
     "@rethunk/canon": "^0.2.0",
