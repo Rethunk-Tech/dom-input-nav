@@ -36,7 +36,7 @@
     "@biomejs/biome": "^2.6.12",
     "@happy-dom/global-registrator": "^21.0.4",
     "@playwright/test": "^1.66.1",
-    "@rethunk/canon": "^0.2.0",
+    "@rethunk/canon": "^0.3.0",
     "@types/bun": "^1.5.0",
     "fast-check": "^5.0.1",
     "typescript": "^7.1.2"
